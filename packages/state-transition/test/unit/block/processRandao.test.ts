@@ -7,7 +7,7 @@ import {ssz} from "@lodestar/types";
 import {processRandao} from "../../../src/block/processRandao.js";
 import {G2_POINT_AT_INFINITY} from "../../../src/constants/constants.js";
 import {createCachedBeaconState} from "../../../src/index.js";
-import {blake3Hash, hashChainStep} from "../../../src/util/index.js";
+import {hashChainStep, keccak256} from "../../../src/util/index.js";
 
 function buildEip8321State(commitment: Uint8Array) {
   const config = getConfig(ForkName.eip8321);
@@ -35,7 +35,7 @@ describe("processRandao eip8321", () => {
     const state = buildEip8321State(commitment);
     const prevMix = state.randaoMixes.get(0);
     processRandao(state, buildBlock(reveal));
-    expect(state.randaoMixes.get(0)).toEqual(blake3Hash(Uint8Array.from([...prevMix, ...reveal])));
+    expect(state.randaoMixes.get(0)).toEqual(keccak256(Uint8Array.from([...prevMix, ...reveal])));
     expect(state.randaoCommitments.get(0)).toEqual(reveal);
   });
 

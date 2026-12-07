@@ -200,7 +200,7 @@ jobs:
             packages/state-transition/test/unit/epoch/processPendingRandaoCommitments.test.ts \
             packages/state-transition/test/unit/signatureSets/eip8321BlockSignatureSets.test.ts \
             packages/state-transition/test/unit/slot/upgradeStateToEip8321.test.ts \
-            packages/state-transition/test/unit/util/blake3.test.ts \
+            packages/state-transition/test/unit/util/keccak.test.ts \
             packages/validator/test/unit/services/randaoCommitment.test.ts \
             packages/validator/test/unit/util/hashChain.test.ts \
             packages/validator/test/unit/validatorStore.test.ts

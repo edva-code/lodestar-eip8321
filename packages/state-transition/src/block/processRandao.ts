@@ -5,7 +5,7 @@ import {byteArrayEquals, xor} from "@lodestar/utils";
 import {G2_POINT_AT_INFINITY, ZERO_HASH} from "../constants/constants.js";
 import {verifyRandaoSignature} from "../signatureSets/index.js";
 import {CachedBeaconStateAllForks, CachedBeaconStateEip8321} from "../types.js";
-import {blake3Hash, getRandaoMix, hashChainStep} from "../util/index.js";
+import {getRandaoMix, hashChainStep, keccak256} from "../util/index.js";
 
 /**
  * Commit a randao reveal to generate pseudorandomness seeds
@@ -35,7 +35,7 @@ export function processRandao(state: CachedBeaconStateAllForks, block: BeaconBlo
         throw new Error("RANDAO reveal must be the G2 point at infinity for registered proposer");
       }
 
-      const randaoMix = blake3Hash(Buffer.concat([getRandaoMix(state, epoch), hashChainReveal]));
+      const randaoMix = keccak256(Buffer.concat([getRandaoMix(state, epoch), hashChainReveal]));
       stateEip8321.randaoMixes.set(mixIndex, randaoMix);
       stateEip8321.randaoCommitments.set(block.proposerIndex, hashChainReveal);
       return;
