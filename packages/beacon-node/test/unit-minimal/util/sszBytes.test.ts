@@ -5,7 +5,7 @@ import {toHex} from "@lodestar/utils";
 import {getParentBlockHashFromGloasSignedBeaconBlockSerialized} from "../../../src/util/sszBytes.js";
 
 describe("getParentBlockHashFromGloasSignedBeaconBlockSerialized (minimal preset)", () => {
-  for (const fork of [ForkName.gloas, ForkName.heze] as const) {
+  for (const fork of [ForkName.gloas, ForkName.eip8321, ForkName.heze] as const) {
     it(`extracts parent block hash from a ${fork} signed beacon block`, () => {
       const signedBeaconBlockType = sszTypesFor(fork).SignedBeaconBlock;
       const signedBeaconBlock = signedBeaconBlockType.defaultValue();

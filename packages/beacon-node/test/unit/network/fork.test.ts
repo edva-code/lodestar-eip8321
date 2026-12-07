@@ -12,8 +12,8 @@ function getForkConfig({
   electra,
   fulu,
   gloas,
-  heze,
   eip8321,
+  heze,
 }: {
   phase0: number;
   altair: number;
@@ -23,8 +23,8 @@ function getForkConfig({
   electra: number;
   fulu: number;
   gloas: number;
-  heze: number;
   eip8321: number;
+  heze: number;
 }): BeaconConfig {
   const forks: Record<ForkName, ForkInfo> = {
     phase0: {
@@ -91,21 +91,21 @@ function getForkConfig({
       prevVersion: Buffer.from([0, 0, 0, 6]),
       prevForkName: ForkName.fulu,
     },
-    heze: {
-      name: ForkName.heze,
-      seq: ForkSeq.heze,
-      epoch: heze,
-      version: Buffer.from([0, 0, 0, 8]),
-      prevVersion: Buffer.from([0, 0, 0, 7]),
-      prevForkName: ForkName.gloas,
-    },
     eip8321: {
       name: ForkName.eip8321,
       seq: ForkSeq.eip8321,
       epoch: eip8321,
+      version: Buffer.from([0, 0, 0, 8]),
+      prevVersion: Buffer.from([0, 0, 0, 7]),
+      prevForkName: ForkName.gloas,
+    },
+    heze: {
+      name: ForkName.heze,
+      seq: ForkSeq.heze,
+      epoch: heze,
       version: Buffer.from([0, 0, 0, 9]),
       prevVersion: Buffer.from([0, 0, 0, 8]),
-      prevForkName: ForkName.heze,
+      prevForkName: ForkName.eip8321,
     },
   };
   const forksAscendingEpochOrder = Object.values(forks);
@@ -191,11 +191,11 @@ for (const testScenario of testScenarios) {
   const electra = Infinity;
   const fulu = Infinity;
   const gloas = Infinity;
-  const heze = Infinity;
   const eip8321 = Infinity;
+  const heze = Infinity;
 
   describe(`network / fork: phase0: ${phase0}, altair: ${altair}, bellatrix: ${bellatrix} capella: ${capella}`, () => {
-    const forkConfig = getForkConfig({phase0, altair, bellatrix, capella, deneb, electra, fulu, gloas, heze, eip8321});
+    const forkConfig = getForkConfig({phase0, altair, bellatrix, capella, deneb, electra, fulu, gloas, eip8321, heze});
     const forks = forkConfig.forks;
     for (const testCase of testCases) {
       const {epoch, currentFork, nextFork, activeForks} = testCase;

@@ -40,7 +40,7 @@ describe("chain / produceBlock / setEip8321RandaoFields", () => {
 
   it("does nothing before eip8321", () => {
     const body = makeBody();
-    setEip8321RandaoFields(makeChain(), body, makeState(), ForkName.heze, proposerIndex, reveal);
+    setEip8321RandaoFields(makeChain(), body, makeState(), ForkName.gloas, proposerIndex, reveal);
     expect(body).toEqual({randaoReveal: blsReveal});
   });
 

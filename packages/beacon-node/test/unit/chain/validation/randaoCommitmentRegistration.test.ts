@@ -76,7 +76,7 @@ describe("chain / validation / randaoCommitmentRegistration", () => {
   });
 
   it("ignores while the head state is pre-eip8321", async () => {
-    const {chain} = makeChain(makeState({forkName: ForkName.heze}));
+    const {chain} = makeChain(makeState({forkName: ForkName.gloas}));
     await expectError(
       validateGossipRandaoCommitmentRegistration(chain, makeRegistration(1)),
       GossipAction.IGNORE,

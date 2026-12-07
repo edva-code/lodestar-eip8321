@@ -51,12 +51,12 @@ export type ChainConfig = {
   // GLOAS
   GLOAS_FORK_VERSION: Uint8Array;
   GLOAS_FORK_EPOCH: number;
-  // HEZE
-  HEZE_FORK_VERSION: Uint8Array;
-  HEZE_FORK_EPOCH: number;
   // EIP8321
   EIP8321_FORK_VERSION: Uint8Array;
   EIP8321_FORK_EPOCH: number;
+  // HEZE
+  HEZE_FORK_VERSION: Uint8Array;
+  HEZE_FORK_EPOCH: number;
 
   // Time parameters
   /** @deprecated Use `SLOT_DURATION_MS` instead. */
@@ -193,12 +193,12 @@ export const chainConfigTypes: SpecTypes<ChainConfig> = {
   // GLOAS
   GLOAS_FORK_VERSION: "bytes",
   GLOAS_FORK_EPOCH: "number",
-  // HEZE
-  HEZE_FORK_VERSION: "bytes",
-  HEZE_FORK_EPOCH: "number",
   // EIP8321
   EIP8321_FORK_VERSION: "bytes",
   EIP8321_FORK_EPOCH: "number",
+  // HEZE
+  HEZE_FORK_VERSION: "bytes",
+  HEZE_FORK_EPOCH: "number",
 
   // Time parameters
   SECONDS_PER_SLOT: "number",

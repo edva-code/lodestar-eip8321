@@ -228,6 +228,7 @@ describe("reqresp encoder", () => {
           ELECTRA_FORK_EPOCH: 5,
           FULU_FORK_EPOCH: 6,
           GLOAS_FORK_EPOCH: 7,
+          EIP8321_FORK_EPOCH: 10,
           HEZE_FORK_EPOCH: 10,
           BLOB_SCHEDULE: schedule,
         },

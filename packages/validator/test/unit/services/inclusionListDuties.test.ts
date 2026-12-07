@@ -19,7 +19,7 @@ vi.mock("../../../src/services/chainHeaderTracker.js");
 
 describe("InclusionListDutiesService", () => {
   const api = getApiClientStub();
-  const config = createChainForkConfig({...chainConfig, HEZE_FORK_EPOCH: 0});
+  const config = createChainForkConfig({...chainConfig, EIP8321_FORK_EPOCH: 0, HEZE_FORK_EPOCH: 0});
 
   let validatorStore: ValidatorStore;
 

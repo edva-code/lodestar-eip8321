@@ -89,6 +89,12 @@ export const defaultSkipOpts: SkipOpts = {
     /^gloas\/ssz_static\/PartialDataColumn(GroupID|PartsMetadata|Sidecar)\/.*$/,
     /^heze\/ssz_static\/PartialDataColumn(GroupID|PartsMetadata|Sidecar)\/.*$/,
     /^heze\/fork_choice_compliance\/.*/,
+    // Here heze builds on eip8321 and carries its BeaconState and BeaconBlockBody fields, while pyspec heze
+    // builds on gloas without them, so every heze vector that decodes either container fails on layout.
+    /^heze\/(epoch_processing|fast_confirmation|finality|fork|fork_choice|operations|random|rewards|sanity|transition)\/.*$/,
+    /^heze\/ssz_static\/(BeaconState|BeaconBlockBody|BeaconBlock|SignedBeaconBlock)\/.*$/,
+    /^heze\/light_client\/single_merkle_proof\/.*$/,
+    /^heze\/networking\/gossip_(attester_slashing|bls_to_execution_change|inclusion_list|proposer_slashing|sync_committee_contribution_and_proof|sync_committee_message)\/.*$/,
   ],
   skippedTests: [
     // The pyspec test primes its `seen` set in code, nothing in the vector carries that state.

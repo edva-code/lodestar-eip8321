@@ -468,6 +468,7 @@ const HEZE_SIGNED_BID_OFFSET_POINTER_IN_BODY = GLOAS_SIGNED_BID_OFFSET_POINTER_I
 const PARENT_BLOCK_HASH_OFFSET_IN_SIGNED_BID = VARIABLE_FIELD_OFFSET + SIGNATURE_SIZE; // = 100
 
 // CAUTION: update offsets if BeaconBlockBody fixed fields change after Heze
+// EIP-8321 only appends body fields after the bid offset, so eip8321 uses the gloas pointer
 export function getParentBlockHashFromGloasSignedBeaconBlockSerialized(
   data: Uint8Array,
   fork: ForkPostGloas

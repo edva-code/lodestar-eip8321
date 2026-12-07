@@ -7,10 +7,10 @@ import {
   CachedBeaconStateBellatrix,
   CachedBeaconStateCapella,
   CachedBeaconStateDeneb,
+  CachedBeaconStateEip8321,
   CachedBeaconStateElectra,
   CachedBeaconStateFulu,
   CachedBeaconStateGloas,
-  CachedBeaconStateHeze,
   CachedBeaconStatePhase0,
 } from "@lodestar/state-transition";
 import * as slotFns from "@lodestar/state-transition/slot";
@@ -46,10 +46,10 @@ const fork: TestRunnerFn<ForkStateCase, BeaconStateAllForks> = (forkNext) => {
           return slotFns.upgradeStateToFulu(preState as CachedBeaconStateElectra);
         case ForkName.gloas:
           return slotFns.upgradeStateToGloas(preState as CachedBeaconStateFulu);
-        case ForkName.heze:
-          return slotFns.upgradeStateToHeze(preState as CachedBeaconStateGloas);
         case ForkName.eip8321:
-          return slotFns.upgradeStateToEip8321(preState as CachedBeaconStateHeze);
+          return slotFns.upgradeStateToEip8321(preState as CachedBeaconStateGloas);
+        case ForkName.heze:
+          return slotFns.upgradeStateToHeze(preState as CachedBeaconStateEip8321);
       }
     },
     options: {

@@ -278,8 +278,8 @@ function getDataAvailabilityStatusForFork(fork: ForkName): DataAvailabilityStatu
     case ForkName.electra:
     case ForkName.fulu:
     case ForkName.gloas:
-    case ForkName.heze:
     case ForkName.eip8321:
+    case ForkName.heze:
       return DataAvailabilityStatus.Available;
 
     default:

@@ -86,27 +86,33 @@ export function createForkConfig(config: ChainConfig): ForkConfig {
     prevVersion: config.FULU_FORK_VERSION,
     prevForkName: ForkName.fulu,
   };
-  const heze: ForkInfo = {
-    name: ForkName.heze,
-    seq: ForkSeq.heze,
-    epoch: config.HEZE_FORK_EPOCH,
-    version: config.HEZE_FORK_VERSION,
-    prevVersion: config.GLOAS_FORK_VERSION,
-    prevForkName: ForkName.gloas,
-  };
-
   const eip8321: ForkInfo = {
     name: ForkName.eip8321,
     seq: ForkSeq.eip8321,
     epoch: config.EIP8321_FORK_EPOCH,
     version: config.EIP8321_FORK_VERSION,
-    prevVersion: config.HEZE_FORK_VERSION,
-    prevForkName: ForkName.heze,
+    prevVersion: config.GLOAS_FORK_VERSION,
+    prevForkName: ForkName.gloas,
   };
+  const heze: ForkInfo = {
+    name: ForkName.heze,
+    seq: ForkSeq.heze,
+    epoch: config.HEZE_FORK_EPOCH,
+    version: config.HEZE_FORK_VERSION,
+    prevVersion: config.EIP8321_FORK_VERSION,
+    prevForkName: ForkName.eip8321,
+  };
+
+  // heze builds on the eip8321 state and block types, so it cannot activate before eip8321
+  if (config.HEZE_FORK_EPOCH < config.EIP8321_FORK_EPOCH) {
+    throw Error(
+      `Invalid HEZE_FORK_EPOCH ${config.HEZE_FORK_EPOCH} must be greater than or equal to EIP8321_FORK_EPOCH ${config.EIP8321_FORK_EPOCH}`
+    );
+  }
 
   /** Forks in order order of occurence, `phase0` first */
   // Note: Downstream code relies on proper ordering.
-  const forks = {phase0, altair, bellatrix, capella, deneb, electra, fulu, gloas, heze, eip8321};
+  const forks = {phase0, altair, bellatrix, capella, deneb, electra, fulu, gloas, eip8321, heze};
 
   // Prevents allocating an array on every getForkInfo() call
   const forksAscendingEpochOrder = Object.values(forks);

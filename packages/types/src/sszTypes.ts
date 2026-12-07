@@ -14,11 +14,37 @@ import {ssz as phase0Ssz} from "./phase0/index.js";
 
 export * from "./primitive/sszTypes.js";
 
+/** Type of `{...A, ...B}`: keys of B override keys of A */
+type Spread<A, B> = Omit<A, keyof B> & B;
+
+type Phase0SSZTypes = typeof phase0Ssz;
+type AltairSSZTypes = Spread<Phase0SSZTypes, typeof altairSsz>;
+type BellatrixSSZTypes = Spread<AltairSSZTypes, typeof bellatrixSsz>;
+type CapellaSSZTypes = Spread<BellatrixSSZTypes, typeof capellaSsz>;
+type DenebSSZTypes = Spread<CapellaSSZTypes, typeof denebSsz>;
+type ElectraSSZTypes = Spread<DenebSSZTypes, typeof electraSsz>;
+type FuluSSZTypes = Spread<ElectraSSZTypes, typeof fuluSsz>;
+type GloasSSZTypes = Spread<FuluSSZTypes, typeof gloasSsz>;
+type Eip8321SSZTypes = Spread<GloasSSZTypes, typeof eip8321Ssz>;
+type HezeSSZTypes = Spread<Eip8321SSZTypes, typeof hezeSsz>;
+
 /**
  * Index the ssz types that differ by fork
  * A record of AllForksSSZTypes indexed by fork
  */
-const typesByFork = {
+// Explicitly typed: the inferred type of this object is too large for declaration emit (TS7056)
+const typesByFork: {
+  [ForkName.phase0]: Phase0SSZTypes;
+  [ForkName.altair]: AltairSSZTypes;
+  [ForkName.bellatrix]: BellatrixSSZTypes;
+  [ForkName.capella]: CapellaSSZTypes;
+  [ForkName.deneb]: DenebSSZTypes;
+  [ForkName.electra]: ElectraSSZTypes;
+  [ForkName.fulu]: FuluSSZTypes;
+  [ForkName.gloas]: GloasSSZTypes;
+  [ForkName.eip8321]: Eip8321SSZTypes;
+  [ForkName.heze]: HezeSSZTypes;
+} = {
   [ForkName.phase0]: {...phase0Ssz},
   [ForkName.altair]: {...phase0Ssz, ...altairSsz},
   [ForkName.bellatrix]: {...phase0Ssz, ...altairSsz, ...bellatrixSsz},
@@ -36,17 +62,6 @@ const typesByFork = {
     ...fuluSsz,
     ...gloasSsz,
   },
-  [ForkName.heze]: {
-    ...phase0Ssz,
-    ...altairSsz,
-    ...bellatrixSsz,
-    ...capellaSsz,
-    ...denebSsz,
-    ...electraSsz,
-    ...fuluSsz,
-    ...gloasSsz,
-    ...hezeSsz,
-  },
   [ForkName.eip8321]: {
     ...phase0Ssz,
     ...altairSsz,
@@ -56,8 +71,19 @@ const typesByFork = {
     ...electraSsz,
     ...fuluSsz,
     ...gloasSsz,
-    ...hezeSsz,
     ...eip8321Ssz,
+  },
+  [ForkName.heze]: {
+    ...phase0Ssz,
+    ...altairSsz,
+    ...bellatrixSsz,
+    ...capellaSsz,
+    ...denebSsz,
+    ...electraSsz,
+    ...fuluSsz,
+    ...gloasSsz,
+    ...eip8321Ssz,
+    ...hezeSsz,
   },
 };
 
@@ -72,8 +98,8 @@ export const deneb = typesByFork[ForkName.deneb];
 export const electra = typesByFork[ForkName.electra];
 export const fulu = typesByFork[ForkName.fulu];
 export const gloas = typesByFork[ForkName.gloas];
-export const heze = typesByFork[ForkName.heze];
 export const eip8321 = typesByFork[ForkName.eip8321];
+export const heze = typesByFork[ForkName.heze];
 export const eip8025 = eip8025Ssz;
 
 /**

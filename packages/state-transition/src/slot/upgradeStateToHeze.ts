@@ -1,22 +1,22 @@
 import {ssz} from "@lodestar/types";
 import {getCachedBeaconState} from "../cache/stateCache.js";
-import {CachedBeaconStateGloas, CachedBeaconStateHeze} from "../types.js";
+import {CachedBeaconStateEip8321, CachedBeaconStateHeze} from "../types.js";
 
 /**
- * Upgrade a state from Gloas to Heze.
- * Spec: heze/fork.md `upgrade_to_heze`.
+ * Upgrade a state from Eip8321 to Heze.
+ * Spec: heze/fork.md `upgrade_to_heze`, plus the EIP-8321 fields carried over from the pre-state.
  */
-export function upgradeStateToHeze(stateGloas: CachedBeaconStateGloas): CachedBeaconStateHeze {
+export function upgradeStateToHeze(stateEip8321: CachedBeaconStateEip8321): CachedBeaconStateHeze {
   // In Heze, the old deposit mechanism must be fully drained before the fork
-  if (BigInt(stateGloas.eth1DepositIndex) !== stateGloas.depositRequestsStartIndex) {
+  if (BigInt(stateEip8321.eth1DepositIndex) !== stateEip8321.depositRequestsStartIndex) {
     throw new Error(
-      `Cannot upgrade to Heze: legacy deposit mechanism still active eth1DepositIndex=${stateGloas.eth1DepositIndex} depositRequestsStartIndex=${stateGloas.depositRequestsStartIndex}`
+      `Cannot upgrade to Heze: legacy deposit mechanism still active eth1DepositIndex=${stateEip8321.eth1DepositIndex} depositRequestsStartIndex=${stateEip8321.depositRequestsStartIndex}`
     );
   }
-  const {config} = stateGloas;
+  const {config} = stateEip8321;
 
-  ssz.gloas.BeaconState.commitViewDU(stateGloas);
-  const stateHezeCloned = stateGloas;
+  ssz.eip8321.BeaconState.commitViewDU(stateEip8321);
+  const stateHezeCloned = stateEip8321;
 
   const stateHezeView = ssz.heze.BeaconState.defaultViewDU();
 
@@ -24,9 +24,9 @@ export function upgradeStateToHeze(stateGloas: CachedBeaconStateGloas): CachedBe
   stateHezeView.genesisValidatorsRoot = stateHezeCloned.genesisValidatorsRoot;
   stateHezeView.slot = stateHezeCloned.slot;
   stateHezeView.fork = ssz.phase0.Fork.toViewDU({
-    previousVersion: stateGloas.fork.currentVersion,
+    previousVersion: stateEip8321.fork.currentVersion,
     currentVersion: config.HEZE_FORK_VERSION,
-    epoch: stateGloas.epochCtx.epoch,
+    epoch: stateEip8321.epochCtx.epoch,
   });
   stateHezeView.latestBlockHeader = stateHezeCloned.latestBlockHeader;
   stateHezeView.blockRoots = stateHezeCloned.blockRoots;
@@ -83,8 +83,10 @@ export function upgradeStateToHeze(stateGloas: CachedBeaconStateGloas): CachedBe
 
   stateHezeView.payloadExpectedWithdrawals = stateHezeCloned.payloadExpectedWithdrawals;
   stateHezeView.ptcWindow = stateHezeCloned.ptcWindow;
+  stateHezeView.randaoCommitments = stateHezeCloned.randaoCommitments;
+  stateHezeView.pendingRandaoCommitments = stateHezeCloned.pendingRandaoCommitments;
 
-  const stateHeze = getCachedBeaconState(stateHezeView, stateGloas);
+  const stateHeze = getCachedBeaconState(stateHezeView, stateEip8321);
   stateHeze.commit();
   // biome-ignore lint/complexity/useLiteralKeys: It is a protected attribute
   stateHeze["clearCache"]();

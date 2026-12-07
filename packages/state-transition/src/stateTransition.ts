@@ -26,10 +26,10 @@ import {
   CachedBeaconStateBellatrix,
   CachedBeaconStateCapella,
   CachedBeaconStateDeneb,
+  CachedBeaconStateEip8321,
   CachedBeaconStateElectra,
   CachedBeaconStateFulu,
   CachedBeaconStateGloas,
-  CachedBeaconStateHeze,
   CachedBeaconStatePhase0,
 } from "./types.js";
 import {computeEpochAtSlot} from "./util/index.js";
@@ -283,11 +283,11 @@ function processSlotsWithTransientCache(
         postState = upgradeStateToGloas(postState as CachedBeaconStateFulu, metrics) as CachedBeaconStateAllForks;
         timer?.();
       }
-      if (stateEpoch === config.HEZE_FORK_EPOCH) {
-        postState = upgradeStateToHeze(postState as CachedBeaconStateGloas) as CachedBeaconStateAllForks;
-      }
       if (stateEpoch === config.EIP8321_FORK_EPOCH) {
-        postState = upgradeStateToEip8321(postState as CachedBeaconStateHeze) as CachedBeaconStateAllForks;
+        postState = upgradeStateToEip8321(postState as CachedBeaconStateGloas) as CachedBeaconStateAllForks;
+      }
+      if (stateEpoch === config.HEZE_FORK_EPOCH) {
+        postState = upgradeStateToHeze(postState as CachedBeaconStateEip8321) as CachedBeaconStateAllForks;
       }
 
       {

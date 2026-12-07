@@ -372,7 +372,7 @@ describe("signedBeaconBlock SSZ serialized picking", () => {
 });
 
 describe("getParentBlockHashFromGloasSignedBeaconBlockSerialized", () => {
-  for (const fork of [ForkName.gloas, ForkName.heze] as const) {
+  for (const fork of [ForkName.gloas, ForkName.eip8321, ForkName.heze] as const) {
     it(`extracts parent block hash from a ${fork} signed beacon block`, () => {
       const signedBeaconBlockType = sszTypesFor(fork).SignedBeaconBlock;
       const signedBeaconBlock = signedBeaconBlockType.defaultValue();
@@ -389,6 +389,7 @@ describe("getParentBlockHashFromGloasSignedBeaconBlockSerialized", () => {
   it("returns null for invalid data", () => {
     for (const [fork, sizes] of [
       [ForkName.gloas, [0, 200, 571]],
+      [ForkName.eip8321, [0, 200, 571]],
       [ForkName.heze, [0, 200, 495]],
     ] as const) {
       for (const size of sizes) {

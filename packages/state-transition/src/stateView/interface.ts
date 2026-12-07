@@ -307,13 +307,8 @@ export interface IBeaconStateViewGloas extends IBeaconStateViewFulu {
   withParentPayloadApplied(executionRequests: gloas.ExecutionRequests): IBeaconStateViewGloas;
 }
 
-/** Heze+ state fields — use isStatePostHeze() guard */
-export interface IBeaconStateViewHeze extends IBeaconStateViewGloas {
-  forkName: ForkPostHeze;
-}
-
 /** Eip8321+ state fields — use isStatePostEip8321() guard */
-export interface IBeaconStateViewEip8321 extends IBeaconStateViewHeze {
+export interface IBeaconStateViewEip8321 extends IBeaconStateViewGloas {
   forkName: ForkPostEip8321;
   /* EIP-8321: active hash-chain RANDAO commitment of a validator, all zeros if not registered */
   getRandaoCommitment(validatorIndex: ValidatorIndex): Bytes32;
@@ -321,14 +316,19 @@ export interface IBeaconStateViewEip8321 extends IBeaconStateViewHeze {
   hasPendingRandaoCommitment(validatorIndex: ValidatorIndex): boolean;
 }
 
+/** Heze+ state fields — use isStatePostHeze() guard */
+export interface IBeaconStateViewHeze extends IBeaconStateViewEip8321 {
+  forkName: ForkPostHeze;
+}
+
 /**
  * Type constraint for the concrete BeaconStateView class.
- * Requires all fields from the latest fork interface (IBeaconStateViewEip8321) but keeps
+ * Requires all fields from the latest fork interface (IBeaconStateViewHeze) but keeps
  * forkName as ForkName since the class wraps any fork's state.
  * Sub-interfaces retain their narrowed forkName discriminants for caller-side type guards.
  */
 export type IBeaconStateViewLatestFork = Omit<
-  IBeaconStateViewEip8321,
+  IBeaconStateViewHeze,
   "forkName" | "latestExecutionPayloadHeader" | "payloadBlockNumber"
 > & {
   forkName: ForkName;
@@ -434,10 +434,10 @@ export function isStatePostGloas(state: IBeaconStateView): state is IBeaconState
   return isForkPostGloas(state.forkName);
 }
 
-export function isStatePostHeze(state: IBeaconStateView): state is IBeaconStateViewHeze {
-  return isForkPostHeze(state.forkName);
-}
-
 export function isStatePostEip8321(state: IBeaconStateView): state is IBeaconStateViewEip8321 {
   return isForkPostEip8321(state.forkName);
+}
+
+export function isStatePostHeze(state: IBeaconStateView): state is IBeaconStateViewHeze {
+  return isForkPostHeze(state.forkName);
 }

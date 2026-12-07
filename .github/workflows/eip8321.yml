@@ -1,9 +1,9 @@
 name: EIP-8321
 
 # Every run tests Lodestar against the minimal, mainnet and general vectors of the community
-# release lukassta/consensus-specs v1.7.0-eip8321.1, which is built on master after SPEC_REF.
-# A manual run with `generate` also builds EIP-8321 vectors from official SPEC_REF, the exact base of
-# heze-devnet-2, and runs them. Generation takes hours.
+# release lukassta/consensus-specs v1.7.0-eip8321.2 (EIP-8321 on gloas, keccak256 hash chain).
+# A manual run with `generate` also builds the eip8321 vectors from SPEC_REPO at SPEC_REF and runs them.
+# Generation takes hours.
 
 concurrency:
   # A push must not cancel a manual run that is still generating vectors
@@ -15,20 +15,21 @@ permissions:
 
 on:
   push:
-    branches: [devnet-2-real, lodestar-eip8321-interop]
+    branches: [devnet-2-real, lodestar-eip8321-interop, eip-8321-gloas]
   workflow_dispatch:
     inputs:
       generate:
-        description: Generate EIP-8321 vectors from official SPEC_REF
+        description: Generate EIP-8321 vectors from SPEC_REPO at SPEC_REF
         type: boolean
         default: false
 
 env:
-  # Must match packages/beacon-node/spec-tests-version.json
-  SPEC_REF: v1.7.0-beta.4
-  EIP8321_VECTORS_URL: https://github.com/lukassta/consensus-specs/releases/download/v1.7.0-eip8321.1
+  # The spec branch the release above was built from
+  SPEC_REPO: lukassta/consensus-specs
+  SPEC_REF: eip8321-gloas-keccak
+  EIP8321_VECTORS_URL: https://github.com/lukassta/consensus-specs/releases/download/v1.7.0-eip8321.2
   # Bump to regenerate the cached vectors
-  VECTORS_CACHE_VERSION: 1
+  VECTORS_CACHE_VERSION: 2
   SHARDS: 6
 
 jobs:
@@ -104,7 +105,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         if: steps.cache.outputs.cache-hit != 'true'
         with:
-          repository: ethereum/consensus-specs
+          repository: ${{ env.SPEC_REPO }}
           ref: ${{ env.SPEC_REF }}
           path: consensus-specs
 
@@ -186,11 +187,13 @@ jobs:
         run: |
           pnpm vitest run --project unit \
             packages/beacon-node/test/unit/api/impl/beacon/pool/randaoCommitmentRegistrations.test.ts \
+            packages/beacon-node/test/unit/chain/eip8321ForkTransition.test.ts \
             packages/beacon-node/test/unit/chain/opPools/randaoCommitmentRegistrationPool.test.ts \
             packages/beacon-node/test/unit/chain/produceBlock/applyHashChainReveal.test.ts \
             packages/beacon-node/test/unit/chain/produceBlock/setEip8321RandaoFields.test.ts \
             packages/beacon-node/test/unit/chain/validation/randaoCommitmentRegistration.test.ts \
             packages/beacon-node/test/unit/network/gossip/topic.test.ts \
+            packages/config/test/unit/index.test.ts \
             packages/state-transition/test/unit/block/addValidatorToRegistry.test.ts \
             packages/state-transition/test/unit/block/processRandao.test.ts \
             packages/state-transition/test/unit/block/processRandaoCommitmentRegistration.test.ts \

@@ -194,6 +194,7 @@ describe("BlockDutiesService", () => {
     const config = createChainForkConfig({
       ...mainnetConfig,
       GLOAS_FORK_EPOCH: 0,
+      EIP8321_FORK_EPOCH: fork === ForkName.heze ? 0 : Infinity,
       HEZE_FORK_EPOCH: fork === ForkName.heze ? 0 : Infinity,
     });
     const slot = 0;

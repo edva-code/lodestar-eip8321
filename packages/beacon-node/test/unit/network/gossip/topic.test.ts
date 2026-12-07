@@ -35,7 +35,10 @@ import {computeMaxGloasDataColumnSidecarSize} from "../../../../src/util/sszByte
 import {getValidPeerId} from "../../../utils/peer.js";
 
 describe("network / gossip / topic", () => {
-  const config = createBeaconConfig({...chainConfig, GLOAS_FORK_EPOCH: 700000, HEZE_FORK_EPOCH: 800000}, ZERO_HASH);
+  const config = createBeaconConfig(
+    {...chainConfig, GLOAS_FORK_EPOCH: 700000, EIP8321_FORK_EPOCH: 800000, HEZE_FORK_EPOCH: 800000},
+    ZERO_HASH
+  );
   const encoding = GossipEncoding.ssz_snappy;
   const maxDataColumnSidecarSize = computeMaxGloasDataColumnSidecarSize(config);
   const getMaxSize = (topic: Parameters<typeof getGossipSSZType>[0], cfg = config): number =>
@@ -467,6 +470,7 @@ describe("network / gossip / topic", () => {
         ELECTRA_FORK_EPOCH: 5,
         FULU_FORK_EPOCH: 6,
         GLOAS_FORK_EPOCH: 7,
+        EIP8321_FORK_EPOCH: 8,
         HEZE_FORK_EPOCH: 8,
       },
       ZERO_HASH

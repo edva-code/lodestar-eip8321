@@ -147,12 +147,12 @@ function getSpecCriticalParams(localConfig: ChainConfig): Record<keyof ConfigWit
     // gloas
     GLOAS_FORK_VERSION: gloasForkRelevant,
     GLOAS_FORK_EPOCH: gloasForkRelevant,
-    // heze
-    HEZE_FORK_VERSION: hezeForkRelevant,
-    HEZE_FORK_EPOCH: hezeForkRelevant,
     // eip8321
     EIP8321_FORK_VERSION: eip8321ForkRelevant,
     EIP8321_FORK_EPOCH: eip8321ForkRelevant,
+    // heze
+    HEZE_FORK_VERSION: hezeForkRelevant,
+    HEZE_FORK_EPOCH: hezeForkRelevant,
 
     // Time parameters
     SECONDS_PER_SLOT: false, // Deprecated

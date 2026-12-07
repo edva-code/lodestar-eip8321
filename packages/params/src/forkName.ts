@@ -10,8 +10,8 @@ export enum ForkName {
   electra = "electra",
   fulu = "fulu",
   gloas = "gloas",
-  heze = "heze",
   eip8321 = "eip8321",
+  heze = "heze",
 }
 
 /**
@@ -26,8 +26,8 @@ export enum ForkSeq {
   electra = 5,
   fulu = 6,
   gloas = 7,
-  heze = 8,
-  eip8321 = 9,
+  eip8321 = 8,
+  heze = 9,
 }
 
 function exclude<T extends ForkName, U extends T>(coll: T[], val: U[]): Exclude<T, U>[] {
@@ -131,23 +131,7 @@ export function isForkPostGloas(fork: ForkName): fork is ForkPostGloas {
   return isForkPostFulu(fork) && fork !== ForkName.fulu;
 }
 
-export type ForkPreHeze = ForkPreGloas | ForkName.gloas;
-export type ForkPostHeze = Exclude<ForkName, ForkPreHeze>;
-export const forkPostHeze = exclude(forkAll, [
-  ForkName.phase0,
-  ForkName.altair,
-  ForkName.bellatrix,
-  ForkName.capella,
-  ForkName.deneb,
-  ForkName.electra,
-  ForkName.fulu,
-  ForkName.gloas,
-]);
-export function isForkPostHeze(fork: ForkName): fork is ForkPostHeze {
-  return isForkPostGloas(fork) && fork !== ForkName.gloas;
-}
-
-export type ForkPreEip8321 = ForkPreHeze | ForkName.heze;
+export type ForkPreEip8321 = ForkPreGloas | ForkName.gloas;
 export type ForkPostEip8321 = Exclude<ForkName, ForkPreEip8321>;
 export const forkPostEip8321 = exclude(forkAll, [
   ForkName.phase0,
@@ -158,10 +142,26 @@ export const forkPostEip8321 = exclude(forkAll, [
   ForkName.electra,
   ForkName.fulu,
   ForkName.gloas,
-  ForkName.heze,
 ]);
 export function isForkPostEip8321(fork: ForkName): fork is ForkPostEip8321 {
-  return isForkPostHeze(fork) && fork !== ForkName.heze;
+  return isForkPostGloas(fork) && fork !== ForkName.gloas;
+}
+
+export type ForkPreHeze = ForkPreEip8321 | ForkName.eip8321;
+export type ForkPostHeze = Exclude<ForkName, ForkPreHeze>;
+export const forkPostHeze = exclude(forkAll, [
+  ForkName.phase0,
+  ForkName.altair,
+  ForkName.bellatrix,
+  ForkName.capella,
+  ForkName.deneb,
+  ForkName.electra,
+  ForkName.fulu,
+  ForkName.gloas,
+  ForkName.eip8321,
+]);
+export function isForkPostHeze(fork: ForkName): fork is ForkPostHeze {
+  return isForkPostEip8321(fork) && fork !== ForkName.eip8321;
 }
 
 /*

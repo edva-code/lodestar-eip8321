@@ -48,6 +48,7 @@ describe("getSlotDurationMs", () => {
 describe("slot duration schedule", () => {
   const config = createChainForkConfig({
     SLOT_DURATION_MS: 12000,
+    EIP8321_FORK_EPOCH: 1,
     HEZE_FORK_EPOCH: 1,
     SLOT_DURATION_MS_HEZE: 10000,
   });
@@ -78,6 +79,7 @@ describe("slot duration schedule", () => {
   it("uses the heze duration from genesis when heze is scheduled at epoch 0", () => {
     const genesisHezeConfig = createChainForkConfig({
       SLOT_DURATION_MS: 12000,
+      EIP8321_FORK_EPOCH: 0,
       HEZE_FORK_EPOCH: 0,
       SLOT_DURATION_MS_HEZE: 10000,
     });
@@ -93,6 +95,7 @@ describe("getBlobDataRetentionStartEpoch", () => {
   const epochMs = SLOTS_PER_EPOCH * 12000;
   const config = createChainForkConfig({
     SLOT_DURATION_MS: 12000,
+    EIP8321_FORK_EPOCH: 2,
     HEZE_FORK_EPOCH: 2,
     SLOT_DURATION_MS_HEZE: 6000,
     MIN_BLOB_DATA_RETENTION_MS: 2 * epochMs,

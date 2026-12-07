@@ -76,7 +76,7 @@ describe("InclusionListService", () => {
   }
 
   it("removes the payload listener once the slot's payload is imported", async () => {
-    const config = createChainForkConfig({...chainConfig, HEZE_FORK_EPOCH: 0});
+    const config = createChainForkConfig({...chainConfig, EIP8321_FORK_EPOCH: 0, HEZE_FORK_EPOCH: 0});
     const emitter = new ValidatorEventEmitter();
 
     const {task} = await startSlotTask(config, emitter);
@@ -92,7 +92,12 @@ describe("InclusionListService", () => {
   });
 
   it("removes the payload listener when the deadline wins", async () => {
-    const config = createChainForkConfig({...chainConfig, HEZE_FORK_EPOCH: 0, INCLUSION_LIST_DUE_BPS: 0});
+    const config = createChainForkConfig({
+      ...chainConfig,
+      EIP8321_FORK_EPOCH: 0,
+      HEZE_FORK_EPOCH: 0,
+      INCLUSION_LIST_DUE_BPS: 0,
+    });
     const emitter = new ValidatorEventEmitter();
 
     const {task} = await startSlotTask(config, emitter);

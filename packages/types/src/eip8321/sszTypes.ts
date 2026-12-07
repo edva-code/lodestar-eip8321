@@ -1,12 +1,12 @@
 import {ContainerType, ProgressiveContainerType, ProgressiveListCompositeType} from "@chainsafe/ssz";
 import {MAX_RANDAO_COMMITMENT_REGISTRATIONS, VALIDATOR_REGISTRY_LIMIT} from "@lodestar/params";
-import {ssz as hezeSsz} from "../heze/index.js";
+import {ssz as gloasSsz} from "../gloas/index.js";
 import {ssz as primitiveSsz} from "../primitive/index.js";
 
 const {BLSSignature, ValidatorIndex, Bytes32, Epoch} = primitiveSsz;
 
-function activeFields(count: number, gaps: number[] = []): boolean[] {
-  return Array.from({length: count}, (_, index) => !gaps.includes(index));
+function activeFields(count: number): boolean[] {
+  return Array.from({length: count}, () => true);
 }
 
 export const RandaoCommitmentRegistration = new ContainerType(
@@ -48,27 +48,27 @@ export const PendingRandaoCommitments = new ProgressiveListCompositeType(Pending
 
 export const BeaconState = new ProgressiveContainerType(
   {
-    ...hezeSsz.BeaconState.fields,
+    ...gloasSsz.BeaconState.fields,
     randaoCommitments: RandaoCommitments, // [New in EIP8321]
     pendingRandaoCommitments: PendingRandaoCommitments, // [New in EIP8321]
   },
-  activeFields(48, [8, 9, 10, 28]),
+  activeFields(48),
   {typeName: "BeaconState", jsonCase: "eth2"}
 );
 
 export const BeaconBlockBody = new ProgressiveContainerType(
   {
-    ...hezeSsz.BeaconBlockBody.fields,
+    ...gloasSsz.BeaconBlockBody.fields,
     hashChainReveal: Bytes32, // [New in EIP8321]
     randaoCommitmentRegistrations: RandaoCommitmentRegistrations, // [New in EIP8321]
   },
-  activeFields(15, [1, 6]),
+  activeFields(15),
   {typeName: "BeaconBlockBody", jsonCase: "eth2", cachePermanentRootStruct: true}
 );
 
 export const BeaconBlock = new ContainerType(
   {
-    ...hezeSsz.BeaconBlock.fields,
+    ...gloasSsz.BeaconBlock.fields,
     body: BeaconBlockBody,
   },
   {typeName: "BeaconBlock", jsonCase: "eth2", cachePermanentRootStruct: true}
@@ -84,7 +84,7 @@ export const SignedBeaconBlock = new ContainerType(
 
 export const BlockContents = new ContainerType(
   {
-    ...hezeSsz.BlockContents.fields,
+    ...gloasSsz.BlockContents.fields,
     block: BeaconBlock,
   },
   {typeName: "BlockContents", jsonCase: "eth2"}

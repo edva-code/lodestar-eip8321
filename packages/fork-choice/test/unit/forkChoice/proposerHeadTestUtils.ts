@@ -34,6 +34,7 @@ export const hezeConfig = createChainForkConfig({
   ELECTRA_FORK_EPOCH: 0,
   FULU_FORK_EPOCH: 0,
   GLOAS_FORK_EPOCH: 0,
+  EIP8321_FORK_EPOCH: 0,
   HEZE_FORK_EPOCH: 0,
 });
 

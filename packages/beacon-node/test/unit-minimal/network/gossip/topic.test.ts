@@ -32,6 +32,7 @@ describe("network / gossip / topic", () => {
       ELECTRA_FORK_EPOCH: 5,
       FULU_FORK_EPOCH: 6,
       GLOAS_FORK_EPOCH: 7,
+      EIP8321_FORK_EPOCH: 8,
       HEZE_FORK_EPOCH: 8,
     },
     ZERO_HASH
